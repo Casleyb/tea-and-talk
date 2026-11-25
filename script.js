@@ -10,7 +10,8 @@ const toggleVideoSound = document.getElementById("toggleVideoSound");
 const videoVolume = document.getElementById("videoVolume");
 const recordings = {
   Leadership: { video: "video.MP4", poster: "leadership ph.jpg" },
-  "Enough of the Boxers": { video: "video 2.MP4", poster: "enough of the boxers ph.jpg" }
+  "Enough of the Boxers": { video: "video 2.MP4", poster: "enough of the boxers ph.jpg" },
+  Expectations: { video: "video exp.mp4", poster: "tnt expectationn.jpg" }
 };
 let retryPlaybackWhenReady = false;
 const checkoutForm = document.getElementById("checkoutForm");

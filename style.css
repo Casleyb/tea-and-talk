@@ -100,7 +100,8 @@ nav a:hover::after{transform:scaleX(1)}
 .thumb:before{content:"SESSION";font-size:45px;font-weight:900;color:rgba(255,255,255,.12)}
 .thumb-one{background:linear-gradient(135deg,#7a9b6e,#80604e)}
 .thumb-leadership:before{content:none}
-.thumb-leadership img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb-leadership img,.thumb-expectations img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb-expectations:before{content:none}
 .thumb-boxers:before{content:none}
 .thumb-boxers img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .thumb-two{background:linear-gradient(135deg,#a86f4b,#4a6f67)}

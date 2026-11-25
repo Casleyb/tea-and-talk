@@ -219,13 +219,19 @@
             <p>A conversation about Enough of the Boxers.</p>
           </article>
 
-          <article class="recording-card" onclick="watchRecording('How to Build an Active Community')">
-            <div class="thumb thumb-three">
+          <article
+            class="recording-card"
+            onclick="watchRecording('Expectations')"
+            onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); watchRecording('Expectations'); }"
+            role="button"
+            tabindex="0"
+          >
+            <div class="thumb thumb-expectations">
+              <img src="tnt%20expectationn.jpg" alt="Expectations session poster" />
               <div class="play-small">▶</div>
-              <span>27 min</span>
             </div>
-            <h3>How to Build an Active Community</h3>
-            <p>From low-energy to genuine momentum.</p>
+            <h3>Expectations</h3>
+            <p>A conversation about personal, societal, and relational expectations.</p>
           </article>
         </div>
       </section>
