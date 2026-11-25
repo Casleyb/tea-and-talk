@@ -69,75 +69,6 @@
         color: var(--muted);
         font-size: 13px;
       }
-      .video-comments {
-        margin-top: 18px;
-        padding-top: 16px;
-        border-top: 1px solid var(--line);
-      }
-      .video-comments h4 {
-        margin-bottom: 4px;
-        font-size: 16px;
-      }
-      .comments-note,
-      .comment-status {
-        color: var(--muted);
-        font-size: 12px;
-      }
-      .comments-list {
-        display: grid;
-        gap: 8px;
-        margin: 12px 0;
-      }
-      .comment-item {
-        padding: 9px 11px;
-        border-radius: 10px;
-        background: var(--card2);
-        color: var(--text);
-        font-size: 13px;
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-      }
-      .comments-empty {
-        color: var(--muted);
-        font-size: 13px;
-      }
-      .comment-form {
-        display: grid;
-        gap: 8px;
-        margin-top: 12px;
-      }
-      .comment-form label {
-        display: grid;
-        gap: 6px;
-        color: var(--deep);
-        font-size: 13px;
-        font-weight: 700;
-      }
-      .comment-form textarea {
-        width: 100%;
-        min-height: 76px;
-        resize: vertical;
-        padding: 10px 12px;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        background: #fff;
-        color: var(--text);
-        font: inherit;
-        font-size: 13px;
-      }
-      .comment-form button {
-        justify-self: start;
-        padding: 8px 13px;
-        border-radius: 9px;
-        background: var(--accent);
-        color: #fff;
-        font-size: 13px;
-        font-weight: 700;
-      }
-      .comment-form button:disabled {
-        cursor: not-allowed;
-        opacity: .6;
-      }
       @media (max-width: 900px) {
         .library-grid {
           grid-template-columns: 1fr 1fr;
@@ -194,18 +125,6 @@
             <span class="archive-meta">18 min</span>
             <h3>Leadership</h3>
             <p>Leadership lessons for building stronger teams.</p>
-            <section class="video-comments" data-comment-key="tea-talk-comments-leadership-v1" aria-label="Leadership video comments">
-              <h4>Comments</h4>
-              <p class="comments-note">Comments are saved only in this browser.</p>
-              <div class="comments-list" aria-live="polite"></div>
-              <form class="comment-form">
-                <label>Add a comment
-                  <textarea name="comment" rows="3" maxlength="500" required></textarea>
-                </label>
-                <button type="submit">Post comment</button>
-                <p class="comment-status" role="status" aria-live="polite"></p>
-              </form>
-            </section>
           </div>
         </article>
 
@@ -217,18 +136,6 @@
             <span class="archive-meta">22 min</span>
             <h3>Enough of the Boxers</h3>
             <p>A conversation about Enough of the Boxers.</p>
-            <section class="video-comments" data-comment-key="tea-talk-comments-boxers-v1" aria-label="Enough of the Boxers video comments">
-              <h4>Comments</h4>
-              <p class="comments-note">Comments are saved only in this browser.</p>
-              <div class="comments-list" aria-live="polite"></div>
-              <form class="comment-form">
-                <label>Add a comment
-                  <textarea name="comment" rows="3" maxlength="500" required></textarea>
-                </label>
-                <button type="submit">Post comment</button>
-                <p class="comment-status" role="status" aria-live="polite"></p>
-              </form>
-            </section>
           </div>
         </article>
 
@@ -240,18 +147,6 @@
             <span class="archive-meta">RECORDED SESSION</span>
             <h3>Expectations</h3>
             <p>A conversation about personal, societal, and relational expectations.</p>
-            <section class="video-comments" data-comment-key="tea-talk-comments-expectations-v1" aria-label="Expectations video comments">
-              <h4>Comments</h4>
-              <p class="comments-note">Comments are saved only in this browser.</p>
-              <div class="comments-list" aria-live="polite"></div>
-              <form class="comment-form">
-                <label>Add a comment
-                  <textarea name="comment" rows="3" maxlength="500" required></textarea>
-                </label>
-                <button type="submit">Post comment</button>
-                <p class="comment-status" role="status" aria-live="polite"></p>
-              </form>
-            </section>
           </div>
         </article>
       </div>
@@ -259,71 +154,6 @@
 
     <script>
       const archiveVideos = document.querySelectorAll('.archive-video');
-      const commentWidgets = document.querySelectorAll('.video-comments');
-
-      function renderComments(widget, comments) {
-        const list = widget.querySelector('.comments-list');
-        list.replaceChildren();
-
-        if (comments.length === 0) {
-          const emptyMessage = document.createElement('p');
-          emptyMessage.className = 'comments-empty';
-          emptyMessage.textContent = 'No comments yet.';
-          list.append(emptyMessage);
-          return;
-        }
-
-        comments.forEach((comment) => {
-          const item = document.createElement('p');
-          item.className = 'comment-item';
-          item.textContent = comment;
-          list.append(item);
-        });
-      }
-
-      commentWidgets.forEach((widget) => {
-        const storageKey = widget.dataset.commentKey;
-        const form = widget.querySelector('.comment-form');
-        const input = form.elements.comment;
-        const submitButton = form.querySelector('button[type="submit"]');
-        const status = widget.querySelector('.comment-status');
-        let comments = [];
-
-        try {
-          const savedComments = localStorage.getItem(storageKey);
-          if (savedComments !== null) {
-            const parsedComments = JSON.parse(savedComments);
-            if (!Array.isArray(parsedComments) || !parsedComments.every(comment => typeof comment === 'string')) {
-              throw new Error('Stored comments have an invalid format.');
-            }
-            comments = parsedComments;
-          }
-        } catch (error) {
-          submitButton.disabled = true;
-          status.textContent = 'Comments could not be loaded from this browser.';
-          console.error('Unable to load saved video comments.', error);
-        }
-
-        renderComments(widget, comments);
-
-        form.addEventListener('submit', (event) => {
-          event.preventDefault();
-          const comment = input.value.trim();
-          if (!comment) return;
-
-          const updatedComments = [...comments, comment];
-          try {
-            localStorage.setItem(storageKey, JSON.stringify(updatedComments));
-            comments = updatedComments;
-            renderComments(widget, comments);
-            input.value = '';
-            status.textContent = 'Comment saved in this browser.';
-          } catch (error) {
-            status.textContent = 'Comment could not be saved in this browser.';
-            console.error('Unable to save video comment.', error);
-          }
-        });
-      });
 
       archiveVideos.forEach((video) => {
         video.addEventListener('play', () => {
