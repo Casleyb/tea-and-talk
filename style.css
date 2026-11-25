@@ -21,10 +21,15 @@ html.splash-active body>*:not(#siteSplash){visibility:hidden}
 a{text-decoration:none;color:inherit}
 button{font:inherit;border:0;cursor:pointer;transition:transform .2s ease, box-shadow .2s ease, filter .2s ease}
 button:hover{transform:translateY(-1px)}
-.navbar{height:76px;display:flex;align-items:center;gap:28px;padding:0 6%;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;background:rgba(248,241,234,.82);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(58,38,31,.04)}
-.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;white-space:nowrap;letter-spacing:-.03em}
-.brand>span:last-child span{color:var(--accent2)}
-.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#d39a6e);color:var(--white);font-weight:900;box-shadow:0 12px 24px rgba(168,111,75,.2)}
+.navbar{height:76px;display:flex;align-items:center;gap:28px;padding:0 6%;border-bottom:1px solid rgba(255,255,255,.14);position:sticky;top:0;z-index:50;background:rgba(23,13,11,.96);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;gap:16px;white-space:nowrap;flex-shrink:0}
+.brand-link{display:flex;align-items:center;justify-content:center;height:40px}
+.brand-link img{display:block;width:auto;height:100%;max-width:100%;object-fit:contain}
+.brand-divider{width:1px;height:32px;background:rgba(255,255,255,.3);flex:none}
+.navbar nav a{color:rgba(255,255,255,.82)}
+.navbar nav a:hover{color:#fff}
+.navbar .btn-outline{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.04)}
+.navbar .menu-btn{color:#fff}
 nav{display:flex;gap:22px;margin-left:auto}
 nav a{color:#5f4b43;font-size:14px;font-weight:600;position:relative;padding:8px 0;transition:color .2s ease}
 nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .2s ease;border-radius:999px}
@@ -167,12 +172,12 @@ footer>div:last-child{display:flex;gap:18px}
 .toast.show{transform:translateY(0);opacity:1}
 
 @media(max-width:950px){
-  nav{position:absolute;top:76px;left:0;right:0;background:#f8f1ea;display:none;flex-direction:column;padding:20px 7%;border-bottom:1px solid var(--line)}
+  nav{position:absolute;top:76px;left:0;right:0;background:#170d0b;display:none;flex-direction:column;padding:20px 7%;border-bottom:1px solid rgba(255,255,255,.14)}
   nav.open{display:flex}.menu-btn{display:block;margin-left:auto}.nav-cta{display:none}
   .hero{grid-template-columns:1fr;padding-top:65px}.live-layout,.community-layout,.pricing-section{grid-template-columns:1fr}.cards-grid,.recordings-grid{grid-template-columns:1fr 1fr}.activity-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:600px){
-  .navbar{padding:0 5%}.hero,.section,.pricing-section{padding-left:5%;padding-right:5%}
+  .navbar{padding:0 5%}.brand{gap:12px}.brand-link{height:32px}.brand-divider{height:26px}.hero,.section,.pricing-section{padding-left:5%;padding-right:5%}
   .hero h1{letter-spacing:-2px}.hero-stats{gap:22px}.hero-card{padding:23px}
   .cards-grid,.recordings-grid,.activity-grid{grid-template-columns:1fr}
   .video-placeholder{min-height:280px}.section h2{font-size:29px}.pricing-copy h2{font-size:32px}
