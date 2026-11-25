@@ -2,6 +2,22 @@
 :root{--bg:#f8f1ea;--card:#fffaf5;--card2:#f1e3d6;--text:#2e1d1a;--muted:#6d5a52;--accent:#a86f4b;--accent2:#7a9b6e;--line:rgba(70,42,26,.12);--deep:#3a261f;--soft:#f3d9ba;--white:#fff;--shadow:0 20px 55px rgba(62,38,28,.12)}
 html{scroll-behavior:smooth}
 body{font-family:Inter,Arial,sans-serif;background:radial-gradient(circle at top,#fffaf6,#f6efe7 32%,#f2e8df 100%);color:var(--text);line-height:1.6}
+html.splash-active,html.splash-active body{height:100%;overflow:hidden}
+html.splash-active body>*:not(#siteSplash){visibility:hidden}
+.site-splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top,#fffaf6,#f6efe7 65%,#f2e8df 100%);opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s linear .4s}
+.site-splash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.splash-content{text-align:center;animation:splash-enter .65s ease-out both}
+.splash-brand{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--deep);font-size:clamp(23px,6vw,32px);font-weight:900;letter-spacing:-.04em}
+.splash-brand>span:last-child{color:var(--accent2)}
+.splash-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#d39a6e);color:var(--white);font-size:23px;box-shadow:0 12px 24px rgba(168,111,75,.2)}
+.splash-content p{margin-top:14px;color:var(--muted);font-size:clamp(14px,3.8vw,17px)}
+.page-loader{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:11px;background:rgba(248,241,234,.78);backdrop-filter:blur(4px);color:var(--deep);font-size:14px;font-weight:700}
+.page-loader[hidden]{display:none}
+.loader-spinner{width:24px;height:24px;border:3px solid rgba(168,111,75,.22);border-top-color:var(--accent);border-radius:50%;animation:loader-spin .75s linear infinite}
+.loader-label{letter-spacing:.02em}
+@keyframes splash-enter{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes loader-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site-splash,.splash-content,.loader-spinner{animation:none;transition:none}}
 a{text-decoration:none;color:inherit}
 button{font:inherit;border:0;cursor:pointer;transition:transform .2s ease, box-shadow .2s ease, filter .2s ease}
 button:hover{transform:translateY(-1px)}

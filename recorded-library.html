@@ -4,7 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Recorded Library</title>
+    <script>
+      try {
+        if (sessionStorage.getItem("teaTalkSplashSeen") !== "true") {
+          sessionStorage.setItem("teaTalkSplashSeen", "true");
+          document.documentElement.classList.add("splash-active");
+        }
+      } catch {}
+    </script>
     <link rel="stylesheet" href="style.css" />
+    <script src="site-ui.js" defer></script>
     <style>
       body {
         background: linear-gradient(180deg, #f8f1ea 0%, #f5eee8 100%);
@@ -85,6 +94,16 @@
     </style>
   </head>
   <body>
+    <div class="site-splash" id="siteSplash" aria-label="Welcome to Tea N Talk">
+      <div class="splash-content">
+        <div class="splash-brand"><span class="splash-mark" aria-hidden="true">T</span> TEA <span>N TALK</span></div>
+        <p>Meet people who love ideas as much as you do.</p>
+      </div>
+    </div>
+    <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Loading page" hidden>
+      <span class="loader-spinner" aria-hidden="true"></span>
+      <span class="loader-label">Loading</span>
+    </div>
     <header class="navbar">
       <div class="brand" aria-label="TEA N TALK home">
         <div class="brand-mark">T</div>
