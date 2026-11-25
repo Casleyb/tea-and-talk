@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TEA N TALK — Community & Events</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="brand" aria-label="TEA N TALK home">
+        <img class="brand-mark" src="photo_2026-10-03_00-40-31.jpg" alt="TEA N TALK logo" />
+        <span>TEA <span>N TALK</span></span>
+      </div>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+
+      <nav id="navLinks" aria-label="Main navigation">
+        <a href="#events">Events</a>
+        <a href="#watch">Watch</a>
+        <a href="recorded-library.html">Recorded library</a>
+        <a href="#community">Community</a>
+        <a href="#pricing">Membership</a>
+      </nav>
+
+      <a class="btn btn-outline nav-cta" href="#pricing">Become a member</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">TEA N TALK</div>
+          <h1>Meet people who <span>love ideas</span> as much as you do.</h1>
+          <p>
+            Discover meaningful conversations, live sessions, and a creative community built for curious minds.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" onclick="registerEvent('Tea & Talk Live')">Join an event</button>
+            <a class="btn btn-outline" href="#watch">Explore sessions</a>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <strong>500</strong>
+              <small>community members</small>
+            </div>
+            <div>
+              <strong>5</strong>
+              <small>events this year</small>
+            </div>
+            <div>
+              <strong>4.9/5</strong>
+              <small>average rating</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="live-pill"><span></span> Live now</div>
+          <div class="mini-label">NEXT EVENT</div>
+          <h2>Designing Better Conversations</h2>
+          <p class="muted">Thursday • 7:00 PM • Virtual meetup</p>
+
+          <div class="event-meta">
+            <span>Hosted by Clara Moss</span>
+            <span>3,400 curious members attending</span>
+          </div>
+
+          <button class="btn btn-primary full" type="button" onclick="registerEvent('Designing Better Conversations')">Reserve a spot</button>
+        </div>
+      </section>
+
+      <section class="section" id="events">
+        <div class="section-heading">
+          <h2>Previous and upcoming events</h2>
+          <button class="text-btn" type="button" onclick="showToast('Explore all events coming soon.')">View all</button>
+        </div>
+
+        <div class="cards-grid">
+          <article class="event-card">
+            <div class="card-image image-one"><span>WORKSHOP</span></div>
+            <div class="card-body">
+              <div class="date">APR 18 • 6:00 PM</div>
+              <h3>Creative Confidence Clinic</h3>
+              <div class="card-footer">
+                <span>Brooklyn</span>
+                <button class="small-btn" type="button" onclick="registerEvent('Creative Confidence Clinic')">Register</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div class="card-image image-two"><span>PANEL</span></div>
+            <div class="card-body">
+              <div class="date">APR 21 • 1:00 PM</div>
+              <h3>Building Better Communities</h3>
+              <div class="card-footer">
+                <span>Live stream</span>
+                <button class="small-btn" type="button" onclick="registerEvent('Building Better Communities')">Register</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div class="card-image image-three"><span>NETWORKING</span></div>
+            <div class="card-body">
+              <div class="date">APR 28 • 8:30 PM</div>
+              <h3>Meet the Makers Mixer</h3>
+              <div class="card-footer">
+                <span>Seattle</span>
+                <button class="small-btn" type="button" onclick="registerEvent('Meet the Makers Mixer')">Register</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section alt" id="watch">
+        <div class="section-heading">
+          <h2>Watch and learn</h2>
+          <button class="text-btn" type="button" onclick="showToast('Latest recordings are loading.')">Browse archive</button>
+        </div>
+
+        <div class="live-layout">
+          <div class="video-placeholder">
+            <div class="play-button">▶</div>
+            <div class="video-overlay">
+              <span>LIVE NOW</span>
+              <span>34:12</span>
+            </div>
+          </div>
+
+          <aside class="live-info">
+            <div class="live-now">LIVE · Channel 04</div>
+            <h3>Breaking patterns in creative leadership</h3>
+            <p class="muted">A practical session on how teams find momentum through calmer collaboration and sharper decision-making.</p>
+
+            <div class="speaker">
+              <div class="avatar">CM</div>
+              <div>
+                <strong>Clara Moss</strong>
+                <small>Facilitator • Community Lead</small>
+              </div>
+            </div>
+
+            <div class="chat-box">
+              <div class="chat-title">Live chat</div>
+              <p>“This is exactly what our team needed.”</p>
+              <p>“Love the systems angle in this talk.”</p>
+              <p>“The examples are so practical.”</p>
+            </div>
+
+            <button class="btn btn-primary full" type="button" onclick="showToast('Joining the live stream session...')">Join livestream</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <h2>Recorded library</h2>
+          <a class="text-btn" href="recorded-library.html">See more</a>
+        </div>
+
+        <div class="recordings-grid">
+          <article
+            class="recording-card"
+            onclick="watchRecording('Leadership')"
+            onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); watchRecording('Leadership'); }"
+            role="button"
+            tabindex="0"
+          >
+            <div class="thumb thumb-one thumb-leadership">
+              <img src="leadership ph.jpg" alt="Leadership session highlight" />
+              <div class="play-small">▶</div>
+              <span>18 min</span>
+            </div>
+            <h3>Leadership</h3>
+            <p>Leadership lessons for building stronger teams.</p>
+          </article>
+
+          <article
+            class="recording-card"
+            onclick="watchRecording('Enough of the Boxers')"
+            onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); watchRecording('Enough of the Boxers'); }"
+            role="button"
+            tabindex="0"
+          >
+            <div class="thumb thumb-two thumb-boxers">
+              <img src="enough of the boxers ph.jpg" alt="Enough of the Boxers session highlight" />
+              <div class="play-small">▶</div>
+              <span>22 min</span>
+            </div>
+            <h3>Enough of the Boxers</h3>
+            <p>A conversation about Enough of the Boxers.</p>
+          </article>
+
+          <article class="recording-card" onclick="watchRecording('How to Build an Active Community')">
+            <div class="thumb thumb-three">
+              <div class="play-small">▶</div>
+              <span>27 min</span>
+            </div>
+            <h3>How to Build an Active Community</h3>
+            <p>From low-energy to genuine momentum.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="community">
+        <div class="section-heading">
+          <h2>Community feed</h2>
+          <button class="text-btn" type="button" onclick="showToast('Your feed updates are loading.')">Latest posts</button>
+        </div>
+
+        <div class="community-layout">
+          <div class="feed">
+            <article class="post">
+              <div class="post-top">
+                <div class="avatar">JP</div>
+                <div>
+                  <strong>Jamie Park</strong>
+                  <small>Host • 2 hours ago</small>
+                </div>
+              </div>
+              <p>
+                “We just wrapped our first neighborhood storytelling circle. The room was warm, reflective, and full of inventive ideas. I’m collecting the most useful prompts for the next meetup.”
+              </p>
+              <div class="post-actions">
+                <button type="button" onclick="likePost(this)">♥ 184</button>
+                <button type="button" onclick="showToast('Comment action coming soon.')">💬 42</button>
+                <button type="button" onclick="showToast('Sharing this post...')">↗ Share</button>
+              </div>
+            </article>
+
+            <article class="post">
+              <div class="post-top">
+                <div class="avatar">MN</div>
+                <div>
+                  <strong>Mila Neri</strong>
+                  <small>Member • 5 hours ago</small>
+                </div>
+              </div>
+              <p>
+                “I joined the beginner design critique thread and got three incredibly kind, practical suggestions. This feels like a place where people actually enjoy helping each other.”
+              </p>
+              <div class="post-actions">
+                <button type="button" onclick="likePost(this)">♥ 126</button>
+                <button type="button" onclick="showToast('Comment action coming soon.')">💬 20</button>
+                <button type="button" onclick="showToast('Sharing this post...')">↗ Share</button>
+              </div>
+            </article>
+          </div>
+
+          <aside class="side-card">
+            <h3>Groups</h3>
+
+            <div class="group">
+              <span>🎧</span>
+              <div>
+                <strong>Audio Lab</strong>
+                <small>94 members</small>
+              </div>
+              <button type="button" onclick="showToast('Joining Audio Lab...')">Join</button>
+            </div>
+
+            <div class="group">
+              <span>🎨</span>
+              <div>
+                <strong>Creative Circle</strong>
+                <small>230 members</small>
+              </div>
+              <button type="button" onclick="showToast('Joining Creative Circle...')">Join</button>
+            </div>
+
+            <div class="group">
+              <span>🌿</span>
+              <div>
+                <strong>Slow Growth</strong>
+                <small>116 members</small>
+              </div>
+              <button type="button" onclick="showToast('Joining Slow Growth...')">Join</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section activities">
+        <div class="section-heading">
+          <h2>Activities</h2>
+          <button class="text-btn" type="button" onclick="showToast('More activities are being added.')">Explore more</button>
+        </div>
+
+        <div class="activity-grid">
+          <article class="activity">
+            <span>🎤</span>
+            <h3>Talks</h3>
+            <p>Short-form conversations with thoughtful hosts.</p>
+          </article>
+
+          <article class="activity">
+            <span>🧠</span>
+            <h3>Workshops</h3>
+            <p>Hands-on sessions that turn curiosity into progress.</p>
+          </article>
+
+          <article class="activity">
+            <span>🤝</span>
+            <h3>Peer circles</h3>
+            <p>Small-group conversations built for meaningful feedback.</p>
+          </article>
+
+          <article class="activity">
+            <span>📦</span>
+            <h3>Challenges</h3>
+            <p>Prompted experiments to keep momentum going.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="pricing-section" id="pricing">
+        <div class="pricing-copy">
+          <div class="eyebrow">MEMBERSHIP</div>
+          <h2>Bring your ideas into a more connected circle.</h2>
+          <p class="muted">
+            Unlock recordings, member-only meetups, and a richer space for thoughtful conversations.
+          </p>
+        </div>
+
+        <div class="price-card">
+          <div class="premium-tag">Premium</div>
+          <h3>MeetHub Plus</h3>
+          <div class="price">$18<span>/month</span></div>
+          <ul>
+            <li>✓ Access to all recordings</li>
+            <li>✓ Priority event registration</li>
+            <li>✓ Member-only circle invitations</li>
+            <li>✓ Community member badges</li>
+          </ul>
+          <a class="btn btn-primary full" href="payment.html">Upgrade membership</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© 2026 MeetHub</div>
+      <div>
+        <span>Instagram</span>
+        <span>LinkedIn</span>
+        <span>Newsletter</span>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" aria-live="polite"></div>
+
+    <dialog class="recording-dialog" id="recordingDialog" aria-labelledby="recordingDialogTitle">
+      <div class="recording-player">
+        <button class="recording-close" id="closeRecording" type="button" aria-label="Close video">×</button>
+        <h2 id="recordingDialogTitle"></h2>
+        <video id="leadershipVideo" controls playsinline preload="auto" poster="leadership ph.jpg">
+          <source src="video.MP4" type="video/mp4" />
+        </video>
+        <div class="recording-sound-controls">
+          <button class="recording-sound-toggle" id="toggleVideoSound" type="button" aria-pressed="false">Mute sound</button>
+          <label for="videoVolume">Volume</label>
+          <input id="videoVolume" type="range" min="0" max="1" step="0.05" value="1" />
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="checkout-dialog" id="checkoutDialog" aria-labelledby="checkoutTitle">
+      <div class="checkout-content">
+        <button class="recording-close" id="closeCheckout" type="button" aria-label="Close checkout">×</button>
+        <div class="eyebrow">MEMBERSHIP</div>
+        <h2 id="checkoutTitle">Upgrade to MeetHub Plus</h2>
+        <div class="checkout-price"><strong>$18</strong>/month</div>
+
+        <form id="checkoutForm">
+          <fieldset class="payment-methods">
+            <legend>Payment method</legend>
+            <label class="payment-option"><input type="radio" name="paymentMethod" value="card" checked /> Credit card</label>
+            <label class="payment-option"><input type="radio" name="paymentMethod" value="momo" /> MoMo</label>
+            <label class="payment-option"><input type="radio" name="paymentMethod" value="telecel" /> Telecel Cash</label>
+          </fieldset>
+
+          <div class="checkout-method-panel" id="cardPaymentFields">
+            <h3>Credit card</h3>
+            <label>
+              Cardholder name
+              <input type="text" name="cardHolderName" placeholder="Jane Doe" required />
+            </label>
+            <label>
+              Card number
+              <input type="text" name="cardNumber" inputmode="numeric" placeholder="4242 4242 4242 4242" required />
+            </label>
+            <div class="checkout-field-row">
+              <label>
+                Expiry date
+                <input type="text" name="expiryDate" placeholder="MM/YY" required />
+              </label>
+              <label>
+                Security code
+                <input type="text" name="securityCode" inputmode="numeric" placeholder="123" required />
+              </label>
+            </div>
+            <label>
+              Billing address
+              <input type="text" name="billingAddress" placeholder="1 Community Lane" required />
+            </label>
+            <div class="checkout-field-row">
+              <label>
+                City
+                <input type="text" name="billingCity" placeholder="Accra" required />
+              </label>
+              <label>
+                Country
+                <input type="text" name="billingCountry" placeholder="Ghana" required />
+              </label>
+            </div>
+            <label>
+              Postal code
+              <input type="text" name="billingPostalCode" placeholder="GA-001" />
+            </label>
+          </div>
+
+          <div class="checkout-method-panel" id="mobileMoneyFields" hidden>
+            <h3>MoMo</h3>
+            <label>
+              MoMo number
+              <input type="tel" name="momoNumber" placeholder="024 000 0000" disabled />
+            </label>
+            <label>
+              Account name
+              <input type="text" name="momoName" placeholder="Jane Doe" disabled />
+            </label>
+          </div>
+
+          <div class="checkout-method-panel" id="telecelFields" hidden>
+            <h3>Telecel Cash</h3>
+            <label>
+              Telecel number
+              <input type="tel" name="telecelNumber" placeholder="027 000 0000" disabled />
+            </label>
+            <label>
+              Account name
+              <input type="text" name="telecelName" placeholder="Jane Doe" disabled />
+            </label>
+          </div>
+
+          <button class="btn btn-primary full" type="submit">Complete payment</button>
+          <div class="checkout-demo-note">Demo only: no real payment is processed.</div>
+        </form>
+      </div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
