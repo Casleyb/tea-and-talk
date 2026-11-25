@@ -19,6 +19,7 @@ if (splash && document.documentElement.classList.contains("splash-active")) {
     setTimeout(() => {
       splash.remove();
       document.documentElement.classList.remove("splash-active");
+      if (document.readyState !== "complete") showPageLoader();
     }, 450);
   }, 2000);
 } else if (splash) {
@@ -29,7 +30,7 @@ if (loader) {
   if (document.readyState === "complete") {
     hidePageLoader();
   } else {
-    showPageLoader();
+    if (!document.documentElement.classList.contains("splash-active")) showPageLoader();
     window.addEventListener("load", hidePageLoader, { once: true });
     window.addEventListener("pageshow", hidePageLoader);
   }
