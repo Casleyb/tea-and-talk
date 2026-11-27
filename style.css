@@ -93,6 +93,7 @@ nav a:hover::after{transform:scaleX(1)}
 .live-info,.side-card,.post,.activity,.price-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 30px rgba(74,52,39,.04)}
 .live-info{padding:26px}
 .live-info h3{font-size:24px;margin-bottom:8px}
+.live-info h3 span{color:#b43a2f}
 .speaker{display:flex;gap:12px;align-items:center;margin:22px 0}
 .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#f0dcc9,#f8ede3);display:grid;place-items:center;font-weight:800;color:var(--accent);border:1px solid rgba(168,111,75,.1)}
 .speaker div:last-child,.post-top div:last-child{display:flex;flex-direction:column}
