@@ -7,9 +7,9 @@ html.splash-active body>*:not(#siteSplash){visibility:hidden}
 .site-splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse at 50% 45%,rgba(126,18,22,.45),transparent 55%),linear-gradient(145deg,#080607,#1b0809 55%,#090506);opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s linear .4s}
 .site-splash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
 .splash-content{width:min(100%,529px);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,6vh,42px);animation:splash-enter .65s ease-out both}
-.splash-logo{display:block;width:min(72vw,330px);max-height:26vh;object-fit:contain}
-.splash-logo-barbados{width:min(78vw,360px)}
-.splash-logo-tea{width:min(56vw,240px)}
+.splash-logo{display:block;width:min(64vw,280px);max-height:22vh;object-fit:contain}
+.splash-logo-barbados{width:min(68vw,300px)}
+.splash-logo-tea{width:min(46vw,190px)}
 .splash-content p{margin-top:8px;color:var(--muted);font-size:clamp(14px,3.8vw,17px)}
 .page-loader{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:11px;background:rgba(248,241,234,.78);backdrop-filter:blur(4px);color:var(--deep);font-size:14px;font-weight:700}
 .page-loader[hidden]{display:none}
