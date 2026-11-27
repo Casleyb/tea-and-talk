@@ -21,7 +21,7 @@ html.splash-active body>*:not(#siteSplash){visibility:hidden}
 a{text-decoration:none;color:inherit}
 button{font:inherit;border:0;cursor:pointer;transition:transform .2s ease, box-shadow .2s ease, filter .2s ease}
 button:hover{transform:translateY(-1px)}
-.navbar{height:76px;display:flex;align-items:center;gap:28px;padding:0 6%;border-bottom:1px solid rgba(255,255,255,.14);position:sticky;top:0;z-index:50;background:rgba(23,13,11,.96);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.navbar{height:76px;display:flex;align-items:center;gap:28px;padding:0 6%;border-bottom:1px solid rgba(255,255,255,.14);position:sticky;top:0;z-index:50;background:rgba(24,5,9,.96);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,0,0,.12)}
 .brand{display:flex;align-items:center;gap:16px;white-space:nowrap;flex-shrink:0}
 .brand-link{display:flex;align-items:center;justify-content:center;height:40px}
 .brand-link img{display:block;width:auto;height:100%;max-width:100%;object-fit:contain}
@@ -195,7 +195,7 @@ footer>div:last-child{display:flex;gap:18px}
 .toast.show{transform:translateY(0);opacity:1}
 
 @media(max-width:950px){
-  nav{position:absolute;top:76px;left:0;right:0;background:#170d0b;display:none;flex-direction:column;padding:20px 7%;border-bottom:1px solid rgba(255,255,255,.14)}
+  nav{position:absolute;top:76px;left:0;right:0;background:#180509;display:none;flex-direction:column;padding:20px 7%;border-bottom:1px solid rgba(255,255,255,.14)}
   nav.open{display:flex}.menu-btn{display:block;margin-left:auto}.nav-cta{display:none}
   .hero{grid-template-columns:1fr;padding-top:65px}.about-section{grid-template-columns:1fr;gap:24px}.live-layout,.community-layout,.pricing-section{grid-template-columns:1fr}.cards-grid,.recordings-grid{grid-template-columns:1fr 1fr}.activity-grid{grid-template-columns:1fr 1fr}
 }
