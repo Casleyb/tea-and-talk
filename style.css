@@ -4,11 +4,10 @@ html{scroll-behavior:smooth}
 body{font-family:Inter,Arial,sans-serif;background:radial-gradient(circle at top,#fffaf6,#f6efe7 32%,#f2e8df 100%);color:var(--text);line-height:1.6}
 html.splash-active,html.splash-active body{height:100%;overflow:hidden}
 html.splash-active body>*:not(#siteSplash){visibility:hidden}
-.site-splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at top,#fffaf6,#f6efe7 65%,#f2e8df 100%);opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s linear .4s}
+.site-splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:#090403;opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s linear .4s}
 .site-splash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
-.splash-content{text-align:center;animation:splash-enter .65s ease-out both}
-.splash-logo{display:block;width:min(112px,32vw);height:auto;margin:0 auto}
-.splash-wordmark{margin-top:10px;color:var(--deep);font-size:clamp(17px,4vw,20px);font-weight:900;letter-spacing:.14em}
+.splash-content{width:min(100%,529px);height:100%;display:grid;place-items:center;animation:splash-enter .65s ease-out both}
+.splash-logo{display:block;width:100%;height:100%;max-height:100%;object-fit:contain}
 .splash-content p{margin-top:8px;color:var(--muted);font-size:clamp(14px,3.8vw,17px)}
 .page-loader{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;gap:11px;background:rgba(248,241,234,.78);backdrop-filter:blur(4px);color:var(--deep);font-size:14px;font-weight:700}
 .page-loader[hidden]{display:none}
