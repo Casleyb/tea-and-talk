@@ -58,6 +58,7 @@ nav a:hover::after{transform:scaleX(1)}
 .live-pill span{width:7px;height:7px;border-radius:50%;background:#ff6a67;display:inline-block;box-shadow:0 0 0 6px rgba(255,106,103,.12)}
 .mini-label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1.5px;margin-top:25px;position:relative;z-index:1}
 .hero-card h2{font-size:30px;line-height:1.15;margin:9px 0 12px;position:relative;z-index:1}
+.hero-card h2 span{color:#b43a2f}
 .muted{color:var(--muted)}
 .event-meta{display:flex;flex-direction:column;gap:8px;margin:23px 0;color:var(--deep);font-size:14px;position:relative;z-index:1}
 .about-section{padding:70px 7%;display:grid;grid-template-columns:.75fr 1.25fr;gap:70px;align-items:start;background:linear-gradient(135deg,#fffaf5,#efe0d2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
