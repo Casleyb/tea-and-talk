@@ -66,6 +66,8 @@ nav a:hover::after{transform:scaleX(1)}
 .about-heading h2{font-size:clamp(34px,4vw,48px);line-height:1.1;max-width:420px}
 .about-copy{display:grid;gap:18px;color:var(--muted);font-size:17px;line-height:1.85}
 .about-copy h3{color:var(--deep);font-size:13px;letter-spacing:1.5px}
+.about-nav{display:flex;flex-wrap:wrap;gap:10px 20px}
+.about-nav a{color:var(--accent);font-size:14px;font-weight:700}
 .about-contact{padding-top:8px}
 .about-contact a{color:var(--accent);font-weight:700}
 .about-team{padding-top:12px}
