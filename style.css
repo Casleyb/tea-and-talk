@@ -139,6 +139,16 @@ nav a:hover::after{transform:scaleX(1)}
 .recording-card:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:15px}
 .recording-dialog{width:min(900px,calc(100% - 32px));max-width:none;max-height:calc(100% - 32px);margin:auto;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--text);box-shadow:var(--shadow)}
 .recording-dialog::backdrop{background:rgba(31,20,16,.78);backdrop-filter:blur(4px)}
+.livestream-access-dialog{width:min(440px,calc(100% - 32px));max-width:none;max-height:calc(100% - 32px);margin:auto;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--text);box-shadow:var(--shadow);overflow:auto}
+.livestream-access-dialog::backdrop{background:rgba(31,20,16,.78);backdrop-filter:blur(4px)}
+.livestream-access-content{position:relative;padding:30px}
+.livestream-access-content .recording-close{position:absolute;top:16px;right:16px}
+.livestream-access-content h2{margin:0 45px 20px 0;font-size:26px;line-height:1.2}
+.livestream-access-content form{display:grid;gap:12px}
+.livestream-access-content label{color:var(--deep);font-size:13px;font-weight:700}
+.livestream-access-content input{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--text);font:inherit}
+.livestream-access-error{margin:0;color:#b43a2f;font-size:13px;font-weight:700}
+.livestream-access-content button[type="submit"]:disabled{opacity:.65;cursor:wait}
 .recording-player{position:relative;padding:24px}
 .recording-player h2{margin:0 52px 16px 0;font-size:26px}
 .recording-player video{display:block;width:100%;max-height:70vh;background:#000;border-radius:10px}
@@ -205,6 +215,7 @@ footer>div:last-child{display:flex;gap:18px}
 @media(max-width:600px){
   .navbar{padding:0 5%}.brand{gap:12px}.brand-link{height:32px}.brand-divider{height:26px}.hero,.section,.pricing-section{padding-left:5%;padding-right:5%}
   .hero h1{letter-spacing:-2px}.hero-stats{gap:22px}.hero-card{padding:23px}
+  .livestream-access-content{padding:26px 20px}
   .about-section{padding-left:5%;padding-right:5%}.team-list li{flex-direction:column;gap:2px}.team-list span{text-align:left}.social-links{flex-wrap:wrap}
   .cards-grid,.recordings-grid,.activity-grid{grid-template-columns:1fr}
   .video-placeholder{min-height:280px}.section h2{font-size:29px}.pricing-copy h2{font-size:32px}

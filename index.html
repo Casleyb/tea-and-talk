@@ -178,7 +178,7 @@
               <p>“The examples are so practical.”</p>
             </div>
 
-            <button class="btn btn-primary full" type="button" onclick="showToast('Joining the live stream session...')">Join livestream</button>
+            <button class="btn btn-primary full" id="joinLivestream" type="button">Join livestream</button>
           </aside>
         </div>
       </section>
@@ -335,6 +335,20 @@
     </footer>
 
     <div class="toast" id="toast" aria-live="polite"></div>
+
+    <dialog class="livestream-access-dialog" id="livestreamAccessDialog" aria-labelledby="livestreamAccessTitle">
+      <div class="livestream-access-content">
+        <button class="recording-close" id="closeLivestreamAccess" type="button" aria-label="Close access code popup">×</button>
+        <div class="eyebrow">LIVE STREAM</div>
+        <h2 id="livestreamAccessTitle">Enter access code</h2>
+        <form id="livestreamAccessForm">
+          <label for="livestreamAccessCode">Access code</label>
+          <input id="livestreamAccessCode" name="code" type="password" inputmode="numeric" autocomplete="one-time-code" required />
+          <p class="livestream-access-error" id="livestreamAccessError" role="alert" hidden></p>
+          <button class="btn btn-primary full" id="submitLivestreamCode" type="submit">Continue to livestream</button>
+        </form>
+      </div>
+    </dialog>
 
     <dialog class="recording-dialog" id="recordingDialog" aria-labelledby="recordingDialogTitle">
       <div class="recording-player">

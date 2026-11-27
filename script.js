@@ -1,6 +1,11 @@
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 const toast = document.getElementById("toast");
+const livestreamAccessDialog = document.getElementById("livestreamAccessDialog");
+const livestreamAccessForm = document.getElementById("livestreamAccessForm");
+const livestreamAccessCode = document.getElementById("livestreamAccessCode");
+const livestreamAccessError = document.getElementById("livestreamAccessError");
+const submitLivestreamCode = document.getElementById("submitLivestreamCode");
 const recordingDialog = document.getElementById("recordingDialog");
 const checkoutDialog = document.getElementById("checkoutDialog");
 const leadershipVideo = document.getElementById("leadershipVideo");
@@ -57,6 +62,54 @@ function showToast(message) {
 function registerEvent(eventName) {
   showToast(`You're registered for "${eventName}".`);
 }
+
+document.getElementById("joinLivestream").addEventListener("click", () => {
+  livestreamAccessForm.reset();
+  livestreamAccessError.hidden = true;
+  livestreamAccessDialog.showModal();
+  livestreamAccessCode.focus();
+});
+
+document.getElementById("closeLivestreamAccess").addEventListener("click", () => {
+  livestreamAccessDialog.close();
+});
+
+livestreamAccessDialog.addEventListener("click", event => {
+  if (event.target === livestreamAccessDialog) livestreamAccessDialog.close();
+});
+
+livestreamAccessForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  livestreamAccessError.hidden = true;
+  submitLivestreamCode.disabled = true;
+
+  try {
+    const response = await fetch("/api/verify-live-code", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code: livestreamAccessCode.value })
+    });
+    const result = await response.json();
+
+    if (response.status === 401) {
+      livestreamAccessError.textContent = "Invalid code, try again";
+      livestreamAccessError.hidden = false;
+      livestreamAccessCode.select();
+      return;
+    }
+
+    if (!response.ok || typeof result.url !== "string") {
+      throw new Error("Livestream access could not be verified.");
+    }
+
+    window.location.assign(result.url);
+  } catch {
+    livestreamAccessError.textContent = "Unable to verify the code right now. Please try again.";
+    livestreamAccessError.hidden = false;
+  } finally {
+    submitLivestreamCode.disabled = false;
+  }
+});
 
 function watchRecording(title) {
   const recording = recordings[title];
