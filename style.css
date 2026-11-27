@@ -45,7 +45,7 @@ nav a:hover::after{transform:scaleX(1)}
 .hero-copy{position:relative;z-index:1}
 .eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:12px}
 .hero h1{font-size:clamp(42px,6vw,72px);line-height:1.03;letter-spacing:-3px;max-width:780px}
-.hero h1 span{color:var(--accent2)}
+.hero h1 span{color:#b43a2f}
 .hero-copy>p{font-size:17px;color:var(--muted);max-width:650px;margin:24px 0}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 .hero-stats{display:flex;gap:40px;margin-top:42px}
