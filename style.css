@@ -67,11 +67,10 @@ nav a:hover::after{transform:scaleX(1)}
 .about-contact{padding-top:8px}
 .about-contact a{color:var(--accent);font-weight:700}
 .about-team{padding-top:12px}
-.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
-.team-card{padding:18px 14px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 24px rgba(74,52,39,.04)}
-.team-photo{width:72px;height:72px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,#f0dcc9,#f8ede3);border:1px solid var(--line)}
-.team-card h4{color:var(--deep);font-size:14px;line-height:1.35}
-.team-card p{font-size:12px;line-height:1.45;margin-top:5px}
+.team-list{list-style:none;display:grid;gap:10px;margin-top:12px}
+.team-list li{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:10px 0;border-bottom:1px solid var(--line)}
+.team-list strong{color:var(--deep);font-size:14px}
+.team-list span{font-size:13px;text-align:right}
 .about-socials{padding-top:10px}
 .social-links{display:flex;gap:10px;margin-top:12px}
 .social-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--deep);font-size:13px;font-weight:700}
@@ -192,12 +191,12 @@ footer>div:last-child{display:flex;gap:18px}
 @media(max-width:950px){
   nav{position:absolute;top:76px;left:0;right:0;background:#170d0b;display:none;flex-direction:column;padding:20px 7%;border-bottom:1px solid rgba(255,255,255,.14)}
   nav.open{display:flex}.menu-btn{display:block;margin-left:auto}.nav-cta{display:none}
-  .hero{grid-template-columns:1fr;padding-top:65px}.about-section{grid-template-columns:1fr;gap:24px}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.live-layout,.community-layout,.pricing-section{grid-template-columns:1fr}.cards-grid,.recordings-grid{grid-template-columns:1fr 1fr}.activity-grid{grid-template-columns:1fr 1fr}
+  .hero{grid-template-columns:1fr;padding-top:65px}.about-section{grid-template-columns:1fr;gap:24px}.live-layout,.community-layout,.pricing-section{grid-template-columns:1fr}.cards-grid,.recordings-grid{grid-template-columns:1fr 1fr}.activity-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:600px){
   .navbar{padding:0 5%}.brand{gap:12px}.brand-link{height:32px}.brand-divider{height:26px}.hero,.section,.pricing-section{padding-left:5%;padding-right:5%}
   .hero h1{letter-spacing:-2px}.hero-stats{gap:22px}.hero-card{padding:23px}
-  .about-section{padding-left:5%;padding-right:5%}.team-grid{grid-template-columns:1fr}.social-links{flex-wrap:wrap}
+  .about-section{padding-left:5%;padding-right:5%}.team-list li{flex-direction:column;gap:2px}.team-list span{text-align:left}.social-links{flex-wrap:wrap}
   .cards-grid,.recordings-grid,.activity-grid{grid-template-columns:1fr}
   .video-placeholder{min-height:280px}.section h2{font-size:29px}.pricing-copy h2{font-size:32px}
   footer{flex-direction:column;gap:18px;text-align:center}
