@@ -1,6 +1,16 @@
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 const toast = document.getElementById("toast");
+const reserveEventButton = document.getElementById("reserveEventButton");
+const reserveDialog = document.getElementById("reserveDialog");
+const reservationForm = document.getElementById("reservationForm");
+const reservationName = document.getElementById("reservationName");
+const reservationPhone = document.getElementById("reservationPhone");
+const reservationError = document.getElementById("reservationError");
+const reservationConfirmation = document.getElementById("reservationConfirmation");
+const submitReservation = document.getElementById("submitReservation");
+const eventAttendanceCount = document.getElementById("eventAttendanceCount");
+const reserveAttendanceCount = document.getElementById("reserveAttendanceCount");
 const livestreamAccessDialog = document.getElementById("livestreamAccessDialog");
 const livestreamAccessForm = document.getElementById("livestreamAccessForm");
 const livestreamAccessCode = document.getElementById("livestreamAccessCode");
@@ -62,6 +72,137 @@ function showToast(message) {
 function registerEvent(eventName) {
   showToast(`You're registered for "${eventName}".`);
 }
+
+let eventCapacity = null;
+let attendeeCount = null;
+
+function updateEventAvailability(count, capacity) {
+  attendeeCount = count;
+  eventCapacity = capacity;
+  const full = count >= capacity;
+  const label = `${count} of ${capacity} spots reserved`;
+  eventAttendanceCount.textContent = label;
+  reserveAttendanceCount.textContent = full ? `This event is full (${label}).` : label;
+  reserveEventButton.disabled = full;
+  reserveEventButton.textContent = full ? "Event full" : "Reserve";
+}
+
+async function readApiResponse(response) {
+  const contentType = response.headers.get("content-type") || "";
+  const isJson = /\bapplication\/(?:[\w.-]+\+)?json\b/i.test(contentType);
+  if (!response.ok) {
+    if (!isJson) {
+      throw new Error("The reservation API returned a non-JSON response. Run this project with `vercel dev`, not a static server, and make sure the API route is deployed.");
+    }
+
+    try {
+      return { ok: false, result: JSON.parse(await response.text()) };
+    } catch {
+      throw new Error(`The reservation API request failed (${response.status}) with an invalid JSON error response.`);
+    }
+  }
+
+  if (!isJson) {
+    throw new Error("The reservation API returned a non-JSON response. Run this project with `vercel dev`, not a static server, and make sure the API route is deployed.");
+  }
+
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("The reservation API returned invalid JSON. Please try again later.");
+  }
+
+  return { ok: true, result };
+}
+
+async function loadEventAvailability() {
+  try {
+    const response = await fetch("/api/reservations?event_id=you-talk-but-do-you-communicate", {
+      headers: { Accept: "application/json" }
+    });
+    const apiResponse = await readApiResponse(response);
+    if (!apiResponse.ok) {
+      throw new Error(apiResponse.result.message || `Event availability request failed (${response.status}).`);
+    }
+    const result = apiResponse.result;
+    if (!Number.isInteger(result.attendeeCount) || !Number.isInteger(result.capacity)) {
+      throw new Error("Event availability could not be loaded.");
+    }
+    updateEventAvailability(result.attendeeCount, result.capacity);
+  } catch (error) {
+    eventAttendanceCount.textContent = "attendance count unavailable";
+    reserveAttendanceCount.textContent = error.message || "We couldn't load the current attendance count.";
+  }
+}
+
+reserveEventButton.addEventListener("click", () => {
+  reservationForm.reset();
+  reservationForm.hidden = false;
+  reservationError.hidden = true;
+  reservationConfirmation.hidden = true;
+  reserveAttendanceCount.textContent = Number.isInteger(attendeeCount) && Number.isInteger(eventCapacity)
+    ? `${attendeeCount} of ${eventCapacity} spots reserved`
+    : "Checking current availability…";
+  reserveDialog.showModal();
+  reservationName.focus();
+});
+
+document.getElementById("closeReserve").addEventListener("click", () => {
+  reserveDialog.close();
+});
+
+reserveDialog.addEventListener("click", event => {
+  if (event.target === reserveDialog) reserveDialog.close();
+});
+
+reservationForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  reservationError.hidden = true;
+  submitReservation.disabled = true;
+
+  try {
+    const response = await fetch("/api/reservations", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        event_id: "you-talk-but-do-you-communicate",
+        name: reservationName.value.trim(),
+        phone: reservationPhone.value.trim()
+      })
+    });
+    const apiResponse = await readApiResponse(response);
+    const result = apiResponse.result;
+
+    if (Number.isInteger(result.attendeeCount) && Number.isInteger(result.capacity)) {
+      updateEventAvailability(result.attendeeCount, result.capacity);
+    }
+
+    if (!apiResponse.ok && response.status === 409 && result.error === "duplicate") {
+      throw new Error("This phone number already has a reservation for this event.");
+    }
+    if (!apiResponse.ok && response.status === 409 && result.error === "full") {
+      throw new Error("Sorry, this event has reached capacity.");
+    }
+    if (!apiResponse.ok) {
+      throw new Error(result.message || "Your reservation couldn't be completed. Please try again.");
+    }
+    if (!Number.isInteger(result.attendeeCount) || !Number.isInteger(result.capacity)) {
+      throw new Error("The reservation API returned an unexpected response. Please try again later.");
+    }
+
+    reservationForm.hidden = true;
+    reservationConfirmation.textContent = `Your spot is reserved! ${result.attendeeCount} of ${result.capacity} spots are now reserved.`;
+    reservationConfirmation.hidden = false;
+  } catch (error) {
+    reservationError.textContent = error.message || "Your reservation couldn't be completed. Please try again.";
+    reservationError.hidden = false;
+  } finally {
+    submitReservation.disabled = Number.isInteger(attendeeCount) && Number.isInteger(eventCapacity) && attendeeCount >= eventCapacity;
+  }
+});
+
+loadEventAvailability();
 
 document.getElementById("joinLivestream").addEventListener("click", () => {
   livestreamAccessForm.reset();

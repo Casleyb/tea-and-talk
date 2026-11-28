@@ -85,8 +85,8 @@
               <div class="date">FRIDAY • 7:30 PM</div>
               <h3>YOU TALK. BUT DO YOU <span>COMMUNICATE</span></h3>
               <div class="card-footer">
-                <span>Hosted by Bismark Adu Appiah • 50 curious members attending</span>
-                <button class="small-btn" type="button" onclick="registerEvent('YOU TALK. BUT DO YOU COMMUNICATE')">Reserve</button>
+                <span>Hosted by Bismark Adu Appiah • <span id="eventAttendanceCount" role="status">Loading attendance…</span></span>
+                <button class="small-btn" id="reserveEventButton" type="button">Reserve</button>
               </div>
             </div>
           </article>
@@ -298,6 +298,24 @@
           <p class="livestream-access-error" id="livestreamAccessError" role="alert" hidden></p>
           <button class="btn btn-primary full" id="submitLivestreamCode" type="submit">Continue to livestream</button>
         </form>
+      </div>
+    </dialog>
+
+    <dialog class="reserve-dialog" id="reserveDialog" aria-labelledby="reserveTitle">
+      <div class="reserve-content">
+        <button class="recording-close" id="closeReserve" type="button" aria-label="Close reservation">×</button>
+        <div class="eyebrow">EVENT RESERVATION</div>
+        <h2 id="reserveTitle">Reserve your spot</h2>
+        <p class="reserve-attendance" id="reserveAttendanceCount">Loading attendance…</p>
+        <form id="reservationForm">
+          <label for="reservationName">Name</label>
+          <input id="reservationName" name="name" type="text" autocomplete="name" maxlength="120" required />
+          <label for="reservationPhone">Phone number</label>
+          <input id="reservationPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required />
+          <p class="reserve-message" id="reservationError" role="alert" hidden></p>
+          <button class="btn btn-primary full" id="submitReservation" type="submit">Confirm reservation</button>
+        </form>
+        <div class="reserve-confirmation" id="reservationConfirmation" role="status" hidden></div>
       </div>
     </dialog>
 
