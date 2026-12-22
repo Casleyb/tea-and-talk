@@ -17,7 +17,6 @@ const livestreamAccessCode = document.getElementById("livestreamAccessCode");
 const livestreamAccessError = document.getElementById("livestreamAccessError");
 const submitLivestreamCode = document.getElementById("submitLivestreamCode");
 const recordingDialog = document.getElementById("recordingDialog");
-const checkoutDialog = document.getElementById("checkoutDialog");
 const leadershipVideo = document.getElementById("leadershipVideo");
 const recordingVideoSource = leadershipVideo.querySelector("source");
 const recordingDialogTitle = document.getElementById("recordingDialogTitle");
@@ -29,23 +28,6 @@ const recordings = {
   Expectations: { video: "video exp.mp4", poster: "tnt expectationn.jpg" }
 };
 let retryPlaybackWhenReady = false;
-const checkoutForm = document.getElementById("checkoutForm");
-const paymentMethodPanels = {
-  card: document.getElementById("cardPaymentFields"),
-  momo: document.getElementById("mobileMoneyFields"),
-  telecel: document.getElementById("telecelFields")
-};
-
-function updateCheckoutMethod(method) {
-  Object.entries(paymentMethodPanels).forEach(([panelMethod, panel]) => {
-    const selected = panelMethod === method;
-    panel.hidden = !selected;
-    panel.querySelectorAll("input").forEach(field => {
-      field.disabled = !selected;
-      field.required = selected && (panelMethod !== "card" || field.name !== "billingPostalCode");
-    });
-  });
-}
 
 menuBtn.addEventListener("click", () => {
   const isOpen = navLinks.classList.toggle("open");
@@ -320,34 +302,6 @@ recordingDialog.addEventListener("close", () => {
   retryPlaybackWhenReady = false;
   leadershipVideo.pause();
   leadershipVideo.currentTime = 0;
-});
-
-function subscribe() {
-  checkoutDialog.showModal();
-}
-
-document.getElementById("closeCheckout").addEventListener("click", () => {
-  checkoutDialog.close();
-});
-
-checkoutDialog.addEventListener("click", event => {
-  if (event.target === checkoutDialog) checkoutDialog.close();
-});
-
-checkoutForm.querySelectorAll('input[name="paymentMethod"]').forEach(input => {
-  input.addEventListener("change", () => {
-    updateCheckoutMethod(input.value);
-  });
-});
-
-updateCheckoutMethod("card");
-
-checkoutForm.addEventListener("submit", event => {
-  event.preventDefault();
-  showToast("Demo only: no payment was taken. Connect a secure payment provider to complete checkout.");
-  checkoutDialog.close();
-  checkoutForm.reset();
-  updateCheckoutMethod("card");
 });
 
 function likePost(button) {

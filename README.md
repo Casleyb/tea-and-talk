@@ -38,7 +38,6 @@ The Supabase SQL setup must be run in the correct Supabase project before reserv
 - Community feed
 - Groups
 - Activities
-- Premium membership section
 - Mobile navigation
 - Toast notifications
 
@@ -50,6 +49,5 @@ Connect the UI to:
 - Real event management
 - Video storage
 - Live streaming provider
-- Subscription/payment gateway
 - Admin dashboard
 - Community moderation

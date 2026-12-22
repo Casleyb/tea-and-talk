@@ -43,11 +43,9 @@
         <a href="#events">Events</a>
         <a href="#watch">Watch</a>
         <a href="recorded-library.html">Recorded library</a>
-        <a href="#pricing">Membership</a>
         <a href="#about">About Us</a>
       </nav>
 
-      <a class="btn btn-outline nav-cta" href="#pricing">Become a member</a>
     </header>
 
     <main>
@@ -190,29 +188,6 @@
         </div>
       </section>
 
-      <section class="pricing-section" id="pricing">
-        <div class="pricing-copy">
-          <div class="eyebrow">MEMBERSHIP</div>
-          <h2>Bring your ideas into a more connected circle.</h2>
-          <p class="muted">
-            Unlock recordings, member-only meetups, and a richer space for thoughtful conversations.
-          </p>
-        </div>
-
-        <div class="price-card">
-          <div class="premium-tag">Premium</div>
-          <h3>MeetHub Plus</h3>
-          <div class="price">$18<span>/month</span></div>
-          <ul>
-            <li>✓ Access to all recordings</li>
-            <li>✓ Priority event registration</li>
-            <li>✓ Member-only circle invitations</li>
-            <li>✓ Community member badges</li>
-          </ul>
-          <a class="btn btn-primary full" href="payment.html">Upgrade membership</a>
-        </div>
-      </section>
-
       <section class="about-section" id="about">
         <div class="about-heading">
           <div class="eyebrow">ABOUT US</div>
@@ -300,7 +275,6 @@
         </form>
       </div>
     </dialog>
-
     <dialog class="reserve-dialog" id="reserveDialog" aria-labelledby="reserveTitle">
       <div class="reserve-content">
         <button class="recording-close" id="closeReserve" type="button" aria-label="Close reservation">×</button>
@@ -331,91 +305,6 @@
           <label for="videoVolume">Volume</label>
           <input id="videoVolume" type="range" min="0" max="1" step="0.05" value="1" />
         </div>
-      </div>
-    </dialog>
-
-    <dialog class="checkout-dialog" id="checkoutDialog" aria-labelledby="checkoutTitle">
-      <div class="checkout-content">
-        <button class="recording-close" id="closeCheckout" type="button" aria-label="Close checkout">×</button>
-        <div class="eyebrow">MEMBERSHIP</div>
-        <h2 id="checkoutTitle">Upgrade to MeetHub Plus</h2>
-        <div class="checkout-price"><strong>$18</strong>/month</div>
-
-        <form id="checkoutForm">
-          <fieldset class="payment-methods">
-            <legend>Payment method</legend>
-            <label class="payment-option"><input type="radio" name="paymentMethod" value="card" checked /> Credit card</label>
-            <label class="payment-option"><input type="radio" name="paymentMethod" value="momo" /> MoMo</label>
-            <label class="payment-option"><input type="radio" name="paymentMethod" value="telecel" /> Telecel Cash</label>
-          </fieldset>
-
-          <div class="checkout-method-panel" id="cardPaymentFields">
-            <h3>Credit card</h3>
-            <label>
-              Cardholder name
-              <input type="text" name="cardHolderName" placeholder="Jane Doe" required />
-            </label>
-            <label>
-              Card number
-              <input type="text" name="cardNumber" inputmode="numeric" placeholder="4242 4242 4242 4242" required />
-            </label>
-            <div class="checkout-field-row">
-              <label>
-                Expiry date
-                <input type="text" name="expiryDate" placeholder="MM/YY" required />
-              </label>
-              <label>
-                Security code
-                <input type="text" name="securityCode" inputmode="numeric" placeholder="123" required />
-              </label>
-            </div>
-            <label>
-              Billing address
-              <input type="text" name="billingAddress" placeholder="1 Community Lane" required />
-            </label>
-            <div class="checkout-field-row">
-              <label>
-                City
-                <input type="text" name="billingCity" placeholder="Accra" required />
-              </label>
-              <label>
-                Country
-                <input type="text" name="billingCountry" placeholder="Ghana" required />
-              </label>
-            </div>
-            <label>
-              Postal code
-              <input type="text" name="billingPostalCode" placeholder="GA-001" />
-            </label>
-          </div>
-
-          <div class="checkout-method-panel" id="mobileMoneyFields" hidden>
-            <h3>MoMo</h3>
-            <label>
-              MoMo number
-              <input type="tel" name="momoNumber" placeholder="024 000 0000" disabled />
-            </label>
-            <label>
-              Account name
-              <input type="text" name="momoName" placeholder="Jane Doe" disabled />
-            </label>
-          </div>
-
-          <div class="checkout-method-panel" id="telecelFields" hidden>
-            <h3>Telecel Cash</h3>
-            <label>
-              Telecel number
-              <input type="tel" name="telecelNumber" placeholder="027 000 0000" disabled />
-            </label>
-            <label>
-              Account name
-              <input type="text" name="telecelName" placeholder="Jane Doe" disabled />
-            </label>
-          </div>
-
-          <button class="btn btn-primary full" type="submit">Complete payment</button>
-          <div class="checkout-demo-note">Demo only: no real payment is processed.</div>
-        </form>
       </div>
     </dialog>
 
