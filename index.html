@@ -6,6 +6,15 @@
     <title>TEA N TALK — Community & Events</title>
     <script>
       try {
+        const savedTheme = localStorage.getItem("teaTalkTheme");
+        const theme = savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
+    <script>
+      try {
         if (sessionStorage.getItem("teaTalkSplashSeen") !== "true") {
           sessionStorage.setItem("teaTalkSplashSeen", "true");
           document.documentElement.classList.add("splash-active");
@@ -45,6 +54,9 @@
         <a href="recorded-library.html">Recorded library</a>
         <a href="#about">About Us</a>
       </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+      </button>
 
     </header>
 

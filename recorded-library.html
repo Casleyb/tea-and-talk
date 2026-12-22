@@ -4,11 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Recorded Library</title>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("teaTalkTheme");
+        const theme = savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
     <link rel="stylesheet" href="style.css" />
     <script src="site-ui.js" defer></script>
     <style>
       body {
-        background: linear-gradient(180deg, #f8f1ea 0%, #f5eee8 100%);
+        background: linear-gradient(180deg, var(--page-top) 0%, var(--page-bottom) 100%);
       }
       .library-page {
         max-width: 1200px;
@@ -107,6 +116,9 @@
         <a href="index.html#community">Community</a>
         <a href="index.html#about">About Us</a>
       </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+      </button>
 
     </header>
 

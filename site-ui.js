@@ -1,3 +1,22 @@
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem("teaTalkTheme", theme);
+  if (!themeToggle) return;
+  const isDark = theme === "dark";
+  themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+  themeToggle.setAttribute("title", isDark ? "Switch to light mode" : "Switch to dark mode");
+  themeToggle.querySelector(".theme-icon").textContent = isDark ? "☀" : "☾";
+}
+
+if (themeToggle) {
+  applyTheme(document.documentElement.dataset.theme || "light");
+  themeToggle.addEventListener("click", () => {
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  });
+}
+
 const splash = document.getElementById("siteSplash");
 const loader = document.getElementById("pageLoader");
 let loaderTimeout;
