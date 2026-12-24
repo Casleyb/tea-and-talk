@@ -13,8 +13,8 @@
         document.documentElement.dataset.theme = "light";
       }
     </script>
-    <link rel="stylesheet" href="style.css" />
-    <script src="site-ui.js" defer></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/site-ui.js" defer></script>
     <style>
       body {
         background: linear-gradient(180deg, var(--page-top) 0%, var(--page-bottom) 100%);
@@ -102,11 +102,11 @@
     <header class="navbar">
       <div class="brand" aria-label="Brand logos">
         <a class="brand-link" href="index.html" aria-label="Tea and Talk home">
-          <img src="tea-and-talk-logo 2.png" alt="Tea & Talk" />
+          <img src="images/logos/tea-and-talk.png" alt="Tea & Talk" />
         </a>
         <span class="brand-divider" aria-hidden="true"></span>
         <a class="brand-link" href="index.html" aria-label="Los Barbados home">
-          <img src="los-barbados-logo.png" alt="Los Barbados" />
+          <img src="images/logos/los-barbados.png" alt="Los Barbados" />
         </a>
       </div>
 
@@ -128,52 +128,74 @@
         <a class="btn btn-outline" href="index.html">Back to home</a>
       </div>
 
-      <div class="library-grid">
-        <article class="archive-card">
-          <video class="archive-video" id="leadershipArchiveVideo" controls preload="metadata" playsinline poster="leadership ph.jpg">
-            <source src="video.MP4" type="video/mp4" />
-          </video>
-          <div class="archive-content">
-            <span class="archive-meta">18 min</span>
-            <h3>Leadership</h3>
-            <p>Leadership lessons for building stronger teams.</p>
-          </div>
-        </article>
-
-        <article class="archive-card">
-          <video class="archive-video" id="boxersArchiveVideo" controls preload="metadata" playsinline poster="enough of the boxers ph.jpg">
-            <source src="video%202.MP4" type="video/mp4" />
-          </video>
-          <div class="archive-content">
-            <span class="archive-meta">22 min</span>
-            <h3>Enough of the Boxers</h3>
-            <p>A conversation about Enough of the Boxers.</p>
-          </div>
-        </article>
-
-        <article class="archive-card">
-          <video class="archive-video" id="expectationsArchiveVideo" controls preload="metadata" playsinline poster="tnt%20expectationn.jpg">
-            <source src="video%20exp.mp4" type="video/mp4" />
-          </video>
-          <div class="archive-content">
-            <span class="archive-meta">RECORDED SESSION</span>
-            <h3>Expectations</h3>
-            <p>A conversation about personal, societal, and relational expectations.</p>
-          </div>
-        </article>
-      </div>
+      <div class="library-grid" id="libraryGrid"></div>
     </main>
 
     <script>
-      const archiveVideos = document.querySelectorAll('.archive-video');
+      const libraryGrid = document.getElementById("libraryGrid");
 
-      archiveVideos.forEach((video) => {
-        video.addEventListener('play', () => {
-          archiveVideos.forEach((otherVideo) => {
-            if (otherVideo !== video) otherVideo.pause();
+      function createArchiveCard(recording) {
+        const card = document.createElement("article");
+        card.className = "archive-card";
+
+        const video = document.createElement("video");
+        video.className = "archive-video";
+        video.id = `${recording.id}ArchiveVideo`;
+        video.controls = true;
+        video.preload = "metadata";
+        video.playsInline = true;
+        if (recording.poster) video.poster = recording.poster;
+
+        const source = document.createElement("source");
+        source.src = recording.videoUrl;
+        source.type = "video/mp4";
+        video.appendChild(source);
+
+        const content = document.createElement("div");
+        content.className = "archive-content";
+
+        const meta = document.createElement("span");
+        meta.className = "archive-meta";
+        meta.textContent = recording.duration || "RECORDED SESSION";
+
+        const title = document.createElement("h3");
+        title.textContent = recording.title;
+
+        const description = document.createElement("p");
+        description.textContent = recording.description || "";
+
+        content.append(meta, title, description);
+        card.append(video, content);
+        return card;
+      }
+
+      async function loadLibraryRecordings() {
+        try {
+          const response = await fetch("/data/recordings.json", {
+            headers: { Accept: "application/json" }
           });
-        });
-      });
+          if (!response.ok) throw new Error(`Failed to load recordings (${response.status}).`);
+          const recordings = await response.json();
+          if (!Array.isArray(recordings)) throw new Error("Invalid recordings data.");
+
+          libraryGrid.replaceChildren(...recordings.map(createArchiveCard));
+
+          const archiveVideos = libraryGrid.querySelectorAll(".archive-video");
+          archiveVideos.forEach((video) => {
+            video.addEventListener("play", () => {
+              archiveVideos.forEach((otherVideo) => {
+                if (otherVideo !== video) otherVideo.pause();
+              });
+            });
+          });
+        } catch {
+          const message = document.createElement("p");
+          message.textContent = "Unable to load recordings right now.";
+          libraryGrid.replaceChildren(message);
+        }
+      }
+
+      loadLibraryRecordings();
     </script>
   </body>
 </html>

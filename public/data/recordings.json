@@ -1,0 +1,26 @@
+[
+  {
+    "id": "leadership",
+    "title": "Leadership",
+    "description": "Leadership lessons for building stronger teams.",
+    "duration": "18 min",
+    "poster": "/images/recordings/leadership.jpg",
+    "videoUrl": "/videos/leadership.mp4"
+  },
+  {
+    "id": "enough-of-the-boxers",
+    "title": "Enough of the Boxers",
+    "description": "A conversation about Enough of the Boxers.",
+    "duration": "22 min",
+    "poster": "/images/recordings/enough-of-the-boxers.jpg",
+    "videoUrl": "/videos/enough-of-the-boxers.mp4"
+  },
+  {
+    "id": "expectations",
+    "title": "Expectations",
+    "description": "A conversation about personal, societal, and relational expectations.",
+    "duration": "",
+    "poster": "/images/recordings/expectations.jpg",
+    "videoUrl": "/videos/expectations.mp4"
+  }
+]

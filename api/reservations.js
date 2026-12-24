@@ -1,4 +1,5 @@
-const EVENT_ID = "you-talk-but-do-you-communicate";
+const eventData = require("../public/data/event.json");
+const EVENT_ID = typeof eventData?.id === "string" ? eventData.id.trim() : "";
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
@@ -66,6 +67,10 @@ async function handleReservations(req, res) {
   if (req.method !== "GET" && req.method !== "POST") {
     res.setHeader("Allow", "GET, POST");
     return sendJson(res, 405, { message: "Method not allowed." });
+  }
+
+  if (!EVENT_ID) {
+    return sendJson(res, 503, { message: "Event reservations are not configured." });
   }
 
   let config;

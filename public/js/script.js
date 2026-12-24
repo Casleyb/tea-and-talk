@@ -16,17 +16,22 @@ const livestreamAccessForm = document.getElementById("livestreamAccessForm");
 const livestreamAccessCode = document.getElementById("livestreamAccessCode");
 const livestreamAccessError = document.getElementById("livestreamAccessError");
 const submitLivestreamCode = document.getElementById("submitLivestreamCode");
+const eventImage = document.getElementById("eventImage");
+const eventWhen = document.getElementById("eventWhen");
+const eventTitle = document.getElementById("eventTitle");
+const eventHost = document.getElementById("eventHost");
+const watchEventTitle = document.getElementById("watchEventTitle");
+const watchEventHost = document.getElementById("watchEventHost");
+const watchEventInitials = document.getElementById("watchEventInitials");
+const recordingsGrid = document.getElementById("recordingsGrid");
 const recordingDialog = document.getElementById("recordingDialog");
 const leadershipVideo = document.getElementById("leadershipVideo");
 const recordingVideoSource = leadershipVideo.querySelector("source");
 const recordingDialogTitle = document.getElementById("recordingDialogTitle");
 const toggleVideoSound = document.getElementById("toggleVideoSound");
 const videoVolume = document.getElementById("videoVolume");
-const recordings = {
-  Leadership: { video: "video.MP4", poster: "leadership ph.jpg" },
-  "Enough of the Boxers": { video: "video 2.MP4", poster: "enough of the boxers ph.jpg" },
-  Expectations: { video: "video exp.mp4", poster: "tnt expectationn.jpg" }
-};
+let currentEventId = "";
+let recordingsById = new Map();
 let retryPlaybackWhenReady = false;
 
 menuBtn.addEventListener("click", () => {
@@ -98,9 +103,72 @@ async function readApiResponse(response) {
   return { ok: true, result };
 }
 
-async function loadEventAvailability() {
+function renderHighlightedTitle(element, title) {
+  if (!element) return;
+  const words = String(title || "").trim().split(/\s+/).filter(Boolean);
+  if (!words.length) {
+    element.textContent = "";
+    return;
+  }
+  const lastWord = words.pop();
+  const highlight = document.createElement("span");
+  highlight.textContent = lastWord;
+  if (words.length) {
+    element.replaceChildren(document.createTextNode(`${words.join(" ")} `), highlight);
+  } else {
+    element.replaceChildren(highlight);
+  }
+}
+
+function getInitials(name) {
+  return String(name || "")
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map(part => part[0] ? part[0].toUpperCase() : "")
+    .join("");
+}
+
+function applyEventDetails(eventData) {
+  currentEventId = eventData.id;
+  if (eventImage && eventData.image) {
+    eventImage.src = eventData.image;
+    eventImage.alt = `${eventData.title} event artwork`;
+    eventImage.hidden = false;
+  }
+  if (eventWhen) eventWhen.textContent = eventData.when || "";
+  renderHighlightedTitle(eventTitle, eventData.title);
+  if (eventHost) eventHost.textContent = eventData.host ? `Hosted by ${eventData.host} • ` : "";
+  renderHighlightedTitle(watchEventTitle, eventData.title);
+  if (watchEventHost) watchEventHost.textContent = eventData.host || "";
+  if (watchEventInitials) watchEventInitials.textContent = getInitials(eventData.host);
+}
+
+async function loadEventAndAvailability() {
   try {
-    const response = await fetch("/api/reservations?event_id=you-talk-but-do-you-communicate", {
+    const response = await fetch("/data/event.json", {
+      headers: { Accept: "application/json" }
+    });
+    if (!response.ok) {
+      throw new Error(`Event details request failed (${response.status}).`);
+    }
+    const eventData = await response.json();
+    if (!eventData || typeof eventData.id !== "string" || !eventData.id.trim()) {
+      throw new Error("Event details are not configured.");
+    }
+    applyEventDetails(eventData);
+    await loadEventAvailability(currentEventId);
+  } catch (error) {
+    if (eventTitle) eventTitle.textContent = "Event details unavailable";
+    if (watchEventTitle) watchEventTitle.textContent = "Event details unavailable";
+    eventAttendanceCount.textContent = "attendance count unavailable";
+    reserveAttendanceCount.textContent = error.message || "We couldn't load the current event details.";
+  }
+}
+
+async function loadEventAvailability(eventId) {
+  try {
+    const response = await fetch(`/api/reservations?event_id=${encodeURIComponent(eventId)}`, {
       headers: { Accept: "application/json" }
     });
     const apiResponse = await readApiResponse(response);
@@ -144,11 +212,14 @@ reservationForm.addEventListener("submit", async event => {
   submitReservation.disabled = true;
 
   try {
+    if (!currentEventId) {
+      throw new Error("Event details are still loading. Please try again.");
+    }
     const response = await fetch("/api/reservations", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
-        event_id: "you-talk-but-do-you-communicate",
+        event_id: currentEventId,
         name: reservationName.value.trim(),
         phone: reservationPhone.value.trim()
       })
@@ -184,7 +255,7 @@ reservationForm.addEventListener("submit", async event => {
   }
 });
 
-loadEventAvailability();
+loadEventAndAvailability();
 
 document.getElementById("joinLivestream").addEventListener("click", () => {
   livestreamAccessForm.reset();
@@ -234,12 +305,81 @@ livestreamAccessForm.addEventListener("submit", async event => {
   }
 });
 
-function watchRecording(title) {
-  const recording = recordings[title];
+function createRecordingCard(recording, index) {
+  const card = document.createElement("article");
+  card.className = "recording-card";
+  card.setAttribute("role", "button");
+  card.tabIndex = 0;
+
+  const openRecording = () => watchRecording(recording.id);
+  card.addEventListener("click", openRecording);
+  card.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openRecording();
+    }
+  });
+
+  const thumb = document.createElement("div");
+  const thumbVariants = ["thumb-one", "thumb-two", "thumb-three"];
+  thumb.className = `thumb ${thumbVariants[index % thumbVariants.length]}${recording.poster ? " thumb-has-poster" : ""}`;
+
+  if (recording.poster) {
+    const img = document.createElement("img");
+    img.src = recording.poster;
+    img.alt = `${recording.title} session highlight`;
+    thumb.appendChild(img);
+  }
+
+  const playSmall = document.createElement("div");
+  playSmall.className = "play-small";
+  playSmall.textContent = "▶";
+  thumb.appendChild(playSmall);
+
+  if (recording.duration) {
+    const duration = document.createElement("span");
+    duration.textContent = recording.duration;
+    thumb.appendChild(duration);
+  }
+
+  const title = document.createElement("h3");
+  title.textContent = recording.title;
+
+  const description = document.createElement("p");
+  description.textContent = recording.description || "";
+
+  card.append(thumb, title, description);
+  return card;
+}
+
+async function loadRecordings() {
+  if (!recordingsGrid) return;
+  try {
+    const response = await fetch("/data/recordings.json", {
+      headers: { Accept: "application/json" }
+    });
+    if (!response.ok) {
+      throw new Error(`Recordings request failed (${response.status}).`);
+    }
+    const recordings = await response.json();
+    if (!Array.isArray(recordings)) {
+      throw new Error("Invalid recordings data.");
+    }
+    recordingsById = new Map(recordings.map(item => [item.id, item]));
+    recordingsGrid.replaceChildren(...recordings.map(createRecordingCard));
+  } catch {
+    const message = document.createElement("p");
+    message.textContent = "Unable to load recordings right now.";
+    recordingsGrid.replaceChildren(message);
+  }
+}
+
+function watchRecording(recordingId) {
+  const recording = recordingsById.get(recordingId);
   if (recording) {
-    recordingDialogTitle.textContent = title;
-    leadershipVideo.poster = recording.poster;
-    recordingVideoSource.src = recording.video;
+    recordingDialogTitle.textContent = recording.title;
+    leadershipVideo.poster = recording.poster || "";
+    recordingVideoSource.src = recording.videoUrl;
     leadershipVideo.muted = false;
     leadershipVideo.volume = 1;
     videoVolume.value = "1";
@@ -250,8 +390,10 @@ function watchRecording(title) {
     return;
   }
 
-  showToast(`Opening "${title}" — membership/video player will be connected later.`);
+  showToast(`Opening "${recordingId}" — membership/video player will be connected later.`);
 }
+
+loadRecordings();
 
 function startRecordingPlayback() {
   const playRequest = leadershipVideo.play();

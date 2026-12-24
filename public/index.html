@@ -21,14 +21,14 @@
         }
       } catch {}
     </script>
-    <link rel="stylesheet" href="style.css" />
-    <script src="site-ui.js" defer></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/site-ui.js" defer></script>
   </head>
   <body>
     <div class="site-splash" id="siteSplash" aria-label="Welcome to Tea N Talk">
       <div class="splash-content">
-        <img class="splash-logo splash-logo-barbados" src="los-barbados-logo.png" alt="Los Barbados" />
-        <img class="splash-logo splash-logo-tea" src="tea-and-talk-logo 2.png" alt="Tea & Talk" />
+        <img class="splash-logo splash-logo-barbados" src="images/logos/los-barbados.png" alt="Los Barbados" />
+        <img class="splash-logo splash-logo-tea" src="images/logos/tea-and-talk.png" alt="Tea & Talk" />
       </div>
     </div>
     <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Loading page" hidden>
@@ -38,11 +38,11 @@
     <header class="navbar">
       <div class="brand" aria-label="Brand logos">
         <a class="brand-link" href="index.html" aria-label="Tea and Talk home">
-          <img src="tea-and-talk-logo 2.png" alt="Tea & Talk" />
+          <img src="images/logos/tea-and-talk.png" alt="Tea & Talk" />
         </a>
         <span class="brand-divider" aria-hidden="true"></span>
         <a class="brand-link" href="index.html" aria-label="Los Barbados home">
-          <img src="los-barbados-logo.png" alt="Los Barbados" />
+          <img src="images/logos/los-barbados.png" alt="Los Barbados" />
         </a>
       </div>
 
@@ -88,14 +88,14 @@
         <div class="cards-grid">
           <article class="event-card next-event-card">
             <div class="card-image next-event-image">
-              <img src="communicate.jpg" alt="You Talk. But Do You Communicate event artwork" />
+              <img id="eventImage" src="" alt="" hidden />
               <span>NEXT EVENT</span>
             </div>
             <div class="card-body">
-              <div class="date">FRIDAY • 7:30 PM</div>
-              <h3>YOU TALK. BUT DO YOU <span>COMMUNICATE</span></h3>
+              <div class="date" id="eventWhen"></div>
+              <h3 id="eventTitle">Loading event…</h3>
               <div class="card-footer">
-                <span>Hosted by Bismark Adu Appiah • <span id="eventAttendanceCount" role="status">Loading attendance…</span></span>
+                <span><span id="eventHost"></span><span id="eventAttendanceCount" role="status">Loading attendance…</span></span>
                 <button class="small-btn" id="reserveEventButton" type="button">Reserve</button>
               </div>
             </div>
@@ -121,13 +121,13 @@
 
           <aside class="live-info">
             <div class="live-now">LIVE · Channel 04</div>
-            <h3>YOU TALK BUT DO YOU <span>COMMUNICATE</span></h3>
+            <h3 id="watchEventTitle">Loading event…</h3>
             <p class="muted">A practical session on how teams find momentum through calmer collaboration and sharper decision-making.</p>
 
             <div class="speaker">
-              <div class="avatar">BA</div>
+              <div class="avatar" id="watchEventInitials"></div>
               <div>
-                <strong>Bismark Adu Appiah</strong>
+                <strong id="watchEventHost"></strong>
                 <small>Facilitator • Community Lead</small>
               </div>
             </div>
@@ -150,54 +150,7 @@
           <a class="text-btn" href="recorded-library.html">See more</a>
         </div>
 
-        <div class="recordings-grid">
-          <article
-            class="recording-card"
-            onclick="watchRecording('Leadership')"
-            onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); watchRecording('Leadership'); }"
-            role="button"
-            tabindex="0"
-          >
-            <div class="thumb thumb-one thumb-leadership">
-              <img src="leadership ph.jpg" alt="Leadership session highlight" />
-              <div class="play-small">▶</div>
-              <span>18 min</span>
-            </div>
-            <h3>Leadership</h3>
-            <p>Leadership lessons for building stronger teams.</p>
-          </article>
-
-          <article
-            class="recording-card"
-            onclick="watchRecording('Enough of the Boxers')"
-            onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); watchRecording('Enough of the Boxers'); }"
-            role="button"
-            tabindex="0"
-          >
-            <div class="thumb thumb-two thumb-boxers">
-              <img src="enough of the boxers ph.jpg" alt="Enough of the Boxers session highlight" />
-              <div class="play-small">▶</div>
-              <span>22 min</span>
-            </div>
-            <h3>Enough of the Boxers</h3>
-            <p>A conversation about Enough of the Boxers.</p>
-          </article>
-
-          <article
-            class="recording-card"
-            onclick="watchRecording('Expectations')"
-            onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); watchRecording('Expectations'); }"
-            role="button"
-            tabindex="0"
-          >
-            <div class="thumb thumb-expectations">
-              <img src="tnt%20expectationn.jpg" alt="Expectations session poster" />
-              <div class="play-small">▶</div>
-            </div>
-            <h3>Expectations</h3>
-            <p>A conversation about personal, societal, and relational expectations.</p>
-          </article>
-        </div>
+        <div class="recordings-grid" id="recordingsGrid"></div>
       </section>
 
       <section class="about-section" id="about">
@@ -309,8 +262,8 @@
       <div class="recording-player">
         <button class="recording-close" id="closeRecording" type="button" aria-label="Close video">×</button>
         <h2 id="recordingDialogTitle"></h2>
-        <video id="leadershipVideo" controls playsinline preload="auto" poster="leadership ph.jpg">
-          <source src="video.MP4" type="video/mp4" />
+        <video id="leadershipVideo" controls playsinline preload="auto">
+          <source src="" type="video/mp4" />
         </video>
         <div class="recording-sound-controls">
           <button class="recording-sound-toggle" id="toggleVideoSound" type="button" aria-pressed="false">Mute sound</button>
@@ -320,6 +273,6 @@
       </div>
     </dialog>
 
-    <script src="script.js"></script>
+    <script src="js/script.js"></script>
   </body>
 </html>
